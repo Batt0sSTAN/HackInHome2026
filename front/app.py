@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
-from backend_adapter import get_health, get_state, cancel_request, to_tables
+from backend_adapter import (
+    get_health, get_state, cancel_request, to_tables,
+    import_file, export_file,
+)
 
 st.set_page_config(page_title="Резерв материалов", layout="wide")
 
@@ -43,7 +46,27 @@ if health is None:
 else:
     st.success("✅ Соединение с бэкендом установлено")
 
-st.info("Загрузка файла будет доступна после подключения бэкенд-импорта.")
+import_notice = st.session_state.pop("import_notice", None)
+if import_notice:
+    st.success(import_notice)
+
+st.subheader("Загрузка данных")
+uploaded_file = st.file_uploader(
+    "Выберите JSON-файл с остатками и заявками",
+    type=["json"],
+    key="import_json",
+)
+if st.button(
+        "Загрузить и распределить",
+        disabled=uploaded_file is None,
+        key="btn_import",
+):
+    result = import_file(uploaded_file)
+    if isinstance(result, dict) and "error" in result:
+        st.error(result["error"])
+    else:
+        st.session_state["import_notice"] = "Файл загружен"
+        st.rerun()
 
 api_state = get_state()
 
@@ -52,7 +75,7 @@ if isinstance(api_state, dict) and "error" in api_state:
     st.stop()
 
 if api_state is None:
-    st.warning("Набор данных не загружен. Ожидайте появления возможности импорта.")
+    st.warning("Набор данных не загружен. Выберите JSON-файл выше.")
 else:
     df_req, df_stock = to_tables(api_state)
 
@@ -112,6 +135,7 @@ else:
                     st.rerun()
         else:
             st.info("Нет заявок со статусом 'Обеспечена' для отмены.")
+
         st.write("---")
         st.markdown("**Посмотреть детали заявки:**")
 
@@ -144,10 +168,24 @@ else:
                             df_def = pd.DataFrame(
                                 [{"Материал": k, "Не хватает": v} for k, v in req_data["deficits"].items()])
                             st.dataframe(df_def, hide_index=True)
-                    show_details()
 
+
+                    show_details()
     with col_right:
         st.subheader("Свободные остатки")
         st.dataframe(df_stock, use_container_width=True, hide_index=True)
+
     st.divider()
-    st.info("Кнопка экспорта появится после готовности API /api/export.")
+
+    st.subheader("Выгрузка результата")
+    export_data = export_file()
+    if isinstance(export_data, dict) and "error" in export_data:
+        st.error(export_data["error"])
+    else:
+        st.download_button(
+            label="Скачать результат JSON",
+            data=export_data,
+            file_name="result.json",
+            mime="application/json",
+            key="download_result",
+        )
