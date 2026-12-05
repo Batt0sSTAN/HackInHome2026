@@ -1,7 +1,5 @@
 import streamlit as st
-import json
 import pandas as pd
-import time
 from backend_adapter import get_health, get_state, cancel_request, to_tables
 
 st.set_page_config(page_title="Резерв материалов", layout="wide")
@@ -49,12 +47,24 @@ st.info("Загрузка файла будет доступна после по
 
 api_state = get_state()
 
+if isinstance(api_state, dict) and "error" in api_state:
+    st.error(api_state["error"])
+    st.stop()
+
 if api_state is None:
     st.warning("Набор данных не загружен. Ожидайте появления возможности импорта.")
 else:
     df_req, df_stock = to_tables(api_state)
 
     st.divider()
+
+    cancel_result = st.session_state.pop("cancel_result", None)
+    if cancel_result:
+        if cancel_result["success_ids"]:
+            st.success("Отменено: " + ", ".join(cancel_result["success_ids"]))
+        if cancel_result["errors"]:
+            st.warning("Не удалось отменить: " + "; ".join(cancel_result["errors"]))
+
     col_f1, col_f2 = st.columns([1, 1])
     with col_f1:
         status_filter = st.selectbox("Фильтр по статусу:", ["Все", "Обеспечена", "Ожидает", "Отменена"])
@@ -68,7 +78,6 @@ else:
         df_filtered = df_filtered[df_filtered["ID"].str.contains(search_query.upper(), regex=False)]
 
     col_left, col_right = st.columns([2, 1])
-
     with col_left:
         st.subheader("Заявки и резервы")
 
@@ -88,54 +97,54 @@ else:
 
             if selected_ids:
                 if st.button(f"❌ Отменить выбранные ({len(selected_ids)})", key="btn_cancel"):
-                    success_count = 0
+                    success_ids = []
                     errors = []
-
                     for req_id in selected_ids:
                         res = cancel_request(req_id)
                         if "error" in res:
                             errors.append(f"{req_id}: {res['error']}")
                         else:
-                            success_count += 1
-
-                    if success_count > 0:
-                        st.success(f"Отменено: {success_count}")
-                    if errors:
-                        st.warning(f"Ошибки: {', '.join(errors)}")
-
-                    time.sleep(1.5)
+                            success_ids.append(req_id)
+                    st.session_state["cancel_result"] = {
+                        "success_ids": success_ids,
+                        "errors": errors,
+                    }
                     st.rerun()
         else:
             st.info("Нет заявок со статусом 'Обеспечена' для отмены.")
-
         st.write("---")
         st.markdown("**Посмотреть детали заявки:**")
-        clicked_id = st.selectbox("Выберите ID", df_filtered["ID"].tolist(), label_visibility="collapsed")
 
-        if clicked_id:
-            req_data = next((r for r in api_state["requests"] if r["id"] == clicked_id), None)
+        visible_ids = df_filtered["ID"].tolist()
+        if not visible_ids:
+            st.info("По выбранному фильтру заявок нет.")
+        else:
+            clicked_id = st.selectbox("Выберите ID", visible_ids, label_visibility="collapsed")
 
-            if req_data and st.button(f"Открыть детали {clicked_id}"):
-                @st.dialog(f"Детали заявки {clicked_id}")
-                def show_details():
-                    st.write(f"**ID:** {req_data['id']}")
-                    st.write(f"**Приоритет:** {req_data['priority']}")
+            if clicked_id:
+                req_data = next((r for r in api_state["requests"] if r["id"] == clicked_id), None)
 
-                    status_rus = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}.get(
-                        req_data['status'], req_data['status'])
-                    st.write(f"**Статус:** {status_rus}")
+                if req_data and st.button(f"Открыть детали {clicked_id}"):
+                    @st.dialog(f"Детали заявки {clicked_id}")
+                    def show_details():
+                        st.write(f"**ID:** {req_data['id']}")
+                        st.write(f"**Приоритет:** {req_data['priority']}")
 
-                    st.markdown("**Материалы:**")
-                    df_items = pd.DataFrame([{"Материал": k, "Количество": v} for k, v in req_data["items"].items()])
-                    st.dataframe(df_items, hide_index=True)
+                        status_rus = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}.get(
+                            req_data['status'], req_data['status'])
+                        st.write(f"**Статус:** {status_rus}")
 
-                    if req_data.get("deficits"):
-                        st.error("**Дефицит:**")
-                        df_def = pd.DataFrame(
-                            [{"Материал": k, "Не хватает": v} for k, v in req_data["deficits"].items()])
-                        st.dataframe(df_def, hide_index=True)
+                        st.markdown("**Материалы:**")
+                        df_items = pd.DataFrame(
+                            [{"Материал": k, "Количество": v} for k, v in req_data["items"].items()])
+                        st.dataframe(df_items, hide_index=True)
 
-                show_details()
+                        if req_data.get("deficits"):
+                            st.error("**Дефицит:**")
+                            df_def = pd.DataFrame(
+                                [{"Материал": k, "Не хватает": v} for k, v in req_data["deficits"].items()])
+                            st.dataframe(df_def, hide_index=True)
+                    show_details()
 
     with col_right:
         st.subheader("Свободные остатки")

@@ -12,7 +12,6 @@ def get_health():
     except requests.exceptions.RequestException:
         return None
 
-
 def get_state():
     try:
         response = requests.get(f"{API_URL}/api/state", timeout=5)
@@ -20,8 +19,8 @@ def get_state():
             return None
         response.raise_for_status()
         return response.json()
-    except requests.exceptions.RequestException:
-        return None
+    except requests.exceptions.RequestException as e:
+        return {"error": f"Не удалось получить состояние: {e}"}
 
 
 def cancel_request(request_id):
@@ -39,7 +38,9 @@ def cancel_request(request_id):
 
 def to_tables(api_data):
     if not api_data:
-        return pd.DataFrame(), pd.DataFrame()
+        df_req = pd.DataFrame(columns=["ID", "Приоритет", "Статус", "Дефицит", "_raw_status"])
+        df_stock = pd.DataFrame(columns=["Материал", "Количество"])
+        return df_req, df_stock
 
     status_map = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}
 
@@ -56,10 +57,12 @@ def to_tables(api_data):
             "Дефицит": deficit_str,
             "_raw_status": req["status"]
         })
-    df_req = pd.DataFrame(rows)
-
-    df_stock = pd.DataFrame([
-        {"Материал": k, "Количество": v} for k, v in api_data.get("free_stock", {}).items()
-    ])
-
+    df_req = pd.DataFrame(rows, columns=["ID", "Приоритет", "Статус", "Дефицит", "_raw_status"])
+    df_stock = pd.DataFrame(
+        [
+            {"Материал": k, "Количество": v}
+            for k, v in api_data.get("free_stock", {}).items()
+        ],
+        columns=["Материал", "Количество"]
+    )
     return df_req, df_stock
