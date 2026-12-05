@@ -1,51 +1,65 @@
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-
-import json
+import requests
 import pandas as pd
-from back.allocation import Request, Stock, distribute_materials
-from back.reservation import cancel_reservation
+
+API_URL = "http://127.0.0.1:8000"
 
 
-def load_and_parse(file):
-    data = json.load(file)
+def get_health():
+    try:
+        response = requests.get(f"{API_URL}/api/health", timeout=2)
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.RequestException:
+        return None
 
-    stock = Stock(data['stock'])
-    requests = [Request(r['id'], r['priority'], r['items']) for r in data['requests']]
 
-    return requests, stock
+def get_state():
+    try:
+        response = requests.get(f"{API_URL}/api/state", timeout=5)
+        if response.status_code == 409:
+            return None
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.RequestException:
+        return None
 
 
-def get_tables(requests, stock_obj):
+def cancel_request(request_id):
+    try:
+        response = requests.post(f"{API_URL}/api/requests/{request_id}/cancel", timeout=5)
+        if response.status_code == 404:
+            return {"error": "Заявка не найдена"}
+        if response.status_code == 409:
+            return {"error": "Нет набора или резерва"}
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        return {"error": str(e)}
 
-    result = distribute_materials(requests, stock_obj.items)
+
+def to_tables(api_data):
+    if not api_data:
+        return pd.DataFrame(), pd.DataFrame()
 
     status_map = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}
 
     rows = []
-    for res in result.orders:
+    for req in api_data.get("requests", []):
         deficit_str = "-"
-        if res.deficit:
-            deficit_str = ", ".join([f"{m}: {q}" for m, q in res.deficit.items()])
+        if req.get("deficits"):
+            deficit_str = ", ".join([f"{m}: {q}" for m, q in req["deficits"].items()])
 
         rows.append({
-            "ID": res.order.request_id,
-            "Приоритет": res.order.priority,
-            "Статус": status_map.get(res.status, res.status),
+            "ID": req["id"],
+            "Приоритет": req["priority"],
+            "Статус": status_map.get(req["status"], req["status"]),
             "Дефицит": deficit_str,
-
-            "_raw_status": res.status
+            "_raw_status": req["status"]
         })
-
-    df_requests = pd.DataFrame(rows)
+    df_req = pd.DataFrame(rows)
 
     df_stock = pd.DataFrame([
-        {"Материал": k, "Количество": v} for k, v in result.free_stock.items()
+        {"Материал": k, "Количество": v} for k, v in api_data.get("free_stock", {}).items()
     ])
 
-    return result, df_requests, df_stock
-
-
-def cancel_and_redistribute(result, request_id):
-    return cancel_reservation(result, request_id)
+    return df_req, df_stock

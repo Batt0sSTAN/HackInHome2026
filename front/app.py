@@ -2,75 +2,64 @@ import streamlit as st
 import json
 import pandas as pd
 import time
-from backend_adapter import load_and_parse, get_tables, cancel_and_redistribute
+from backend_adapter import get_health, get_state, cancel_request, to_tables
 
 st.set_page_config(page_title="Резерв материалов", layout="wide")
 
-if 'reset_counter' not in st.session_state:
-    st.session_state['reset_counter'] = 0
-
+# --- Твои стили (шапка, кнопки) ---
 st.markdown("""
 <style>
-[class*="st-key-btn_distribute"] button {
-    background-color: #1E90FF !important; color: white !important;
-    font-size: 18px !important; font-weight: bold !important;
-    height: 50px !important; border-radius: 8px !important; width: 100% !important;
+.header-container {
+    background-color: #313948; padding: 0 20px; display: flex;
+    align-items: center; justify-content: space-between;
+    font-family: 'Inter', sans-serif; height: 60px; width: 100vw;
+    position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw;
 }
-[class*="st-key-btn_download"] button {
-    background-color: #28A745 !important; color: white !important;
+.header-left { display: flex; align-items: center; gap: 20px; }
+.logo-text { color: #F8F8F8; font-weight: bold; font-size: 40px; }
+.main-title { color: #FF4F12; font-weight: bold; font-size: 24px; }
+.sub-title { color: #F1EBF8; font-size: 20px; font-weight: normal; }
+.stApp { background-color: #F3F3F3; }
+[class*="st-key-btn_cancel"] button {
+    background-color: #FF4B4B !important; color: white !important;
     font-size: 18px !important; font-weight: bold !important;
     height: 50px !important; border-radius: 8px !important; width: 100% !important;
 }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("Резерв материалов для монтажных заявок")
-st.markdown("*Диспетчерская панель управления*")
-st.divider()
+# Рисуем шапку
+st.markdown("""
+<div class="header-container">
+    <div class="header-left">
+        <div class="logo-text">RTK</div>
+        <div class="main-title">Резерв материалов для монтажных заявок</div>
+    </div>
+    <div class="sub-title">Диспетчерская панель управления</div>
+</div>
+""", unsafe_allow_html=True)
+st.write("")  # Отступ
 
-def update_tables_from_result(result):
-    status_map = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}
+# --- ПРОВЕРКА БЭКЕНДА ---
+health = get_health()
+if health is None:
+    st.error("❌ Бэкенд недоступен. Пожалуйста, запустите сервер FastAPI на порту 8000.")
+    st.stop()  # Останавливаем выполнение, если сервера нет
+else:
+    st.success("✅ Соединение с бэкендом установлено")
 
-    rows = []
-    for res in result.orders:
-        deficit_str = "-"
-        if res.deficit:
-            deficit_str = ", ".join([f"{m}: {q}" for m, q in res.deficit.items()])
+# --- БЛОК ЗАГРУЗКИ (Заглушка, пока API-импорт не готов) ---
+# Тимлид сказал: пока api/import не готов, показываем текст
+st.info("Загрузка файла будет доступна после подключения бэкенд-импорта.")
 
-        rows.append({
-            "ID": res.order.request_id,
-            "Приоритет": res.order.priority,
-            "Статус": status_map.get(res.status, res.status),
-            "Дефицит": deficit_str,
-            "_raw_status": res.status
-        })
-    df_req = pd.DataFrame(rows)
-    df_stock = pd.DataFrame([
-        {"Материал": k, "Количество": v} for k, v in result.free_stock.items()
-    ])
-    return df_req, df_stock
+# --- ОСНОВНОЙ ИНТЕРФЕЙС ---
+api_state = get_state()
 
-uploaded_file = st.file_uploader("Перетащите JSON-файл или нажмите для выбора", type=["json"])
+if api_state is None:
+    st.warning("Набор данных не загружен. Ожидайте появления возможности импорта.")
+else:
+    df_req, df_stock = to_tables(api_state)
 
-if uploaded_file is not None:
-    try:
-        requests, stock_obj = load_and_parse(uploaded_file)
-        # Сохраняем исходные данные в память
-        st.session_state['requests'] = requests
-        st.session_state['stock_obj'] = stock_obj
-        st.success("✅ Файл успешно загружен!")
-
-        if st.button("Распределить материалы", key="btn_distribute"):
-            result, df_req, df_stock = get_tables(requests, stock_obj)
-            st.session_state['result'] = result
-            st.session_state['df_req'] = df_req
-            st.session_state['df_stock'] = df_stock
-            st.rerun()
-
-    except Exception as e:
-        st.error(f"❌ Ошибка загрузки файла: {e}")
-
-if 'result' in st.session_state:
     st.divider()
 
     # Фильтры
@@ -80,111 +69,84 @@ if 'result' in st.session_state:
     with col_f2:
         search_query = st.text_input("Поиск по ID:", placeholder="R101")
 
-    df_filtered = st.session_state['df_req'].copy()
+    df_filtered = df_req.copy()
     if status_filter != "Все":
         df_filtered = df_filtered[df_filtered["Статус"] == status_filter]
     if search_query:
-        df_filtered = df_filtered[df_filtered["ID"].str.contains(search_query.upper())]
+        df_filtered = df_filtered[df_filtered["ID"].str.contains(search_query.upper(), regex=False)]
 
     col_left, col_right = st.columns([2, 1])
 
     with col_left:
-        st.subheader("📋 Заявки и резервы")
+        st.subheader("Заявки и резервы")
 
-        df_edit = df_filtered.copy()
-        df_edit["Отменить"] = False
-
-        editor_key = f"editor_{st.session_state['reset_counter']}"
-
-        edited_df = st.data_editor(
-            df_edit,
-            column_config={
-                "Отменить": st.column_config.CheckboxColumn(
-                    "Отменить",
-                    help="Выберите заявки для отмены (только статус 'Обеспечена')",
-                    default=False,
-                ),
-                "_raw_status": None
-            },
-            disabled=["ID", "Приоритет", "Статус", "Дефицит"],
-            hide_index=True,
+        st.dataframe(
+            df_filtered.drop(columns=["_raw_status"]),
             use_container_width=True,
-            key=editor_key
+            hide_index=True
         )
 
-        selected_ids = edited_df[edited_df["Отменить"] == True]["ID"].tolist()
+        st.write("---")
+        st.markdown("**Отмена резервов:**")
 
-        if selected_ids:
-            if st.button(f"❌ Отменить выбранные резервы ({len(selected_ids)})"):
-                new_result = st.session_state['result']
-                success_count = 0
-                error_msgs = []
+        reserved_ids = df_req[df_req["_raw_status"] == "reserved"]["ID"].tolist()
 
-                for req_id in selected_ids:
-                    try:
-                        order = next(o for o in new_result.orders if o.order.request_id == req_id)
-                        if order.status != "reserved":
-                            error_msgs.append(f"{req_id} (статус: {order.status})")
-                            continue
+        if reserved_ids:
+            selected_ids = st.multiselect("Какие резервы отменить?", reserved_ids)
 
-                        new_result = cancel_and_redistribute(new_result, req_id)
-                        success_count += 1
-                    except Exception as e:
-                        error_msgs.append(f"{req_id}: {e}")
+            if selected_ids:
+                if st.button(f"❌ Отменить выбранные ({len(selected_ids)})", key="btn_cancel"):
+                    success_count = 0
+                    errors = []
 
-                st.session_state['result'] = new_result
+                    for req_id in selected_ids:
+                        res = cancel_request(req_id)
+                        if "error" in res:
+                            errors.append(f"{req_id}: {res['error']}")
+                        else:
+                            success_count += 1
 
-                new_df_req, new_df_stock = update_tables_from_result(new_result)
-                st.session_state['df_req'] = new_df_req
-                st.session_state['df_stock'] = new_df_stock
+                    if success_count > 0:
+                        st.success(f"Отменено: {success_count}")
+                    if errors:
+                        st.warning(f"Ошибки: {', '.join(errors)}")
 
-
-                st.session_state['reset_counter'] += 1
-
-                if success_count > 0:
-                    st.success(f"✅ Отменено резервов: {success_count}")
-                if error_msgs:
-                    st.warning(f"⚠️ Пропущены (не были обеспечены): {', '.join(error_msgs)}")
-
-                time.sleep(1.5)
-                st.rerun()
+                    time.sleep(1.5)
+                    st.rerun()
+        else:
+            st.info("Нет заявок со статусом 'Обеспечена' для отмены.")
 
         st.write("---")
         st.markdown("**Посмотреть детали заявки:**")
         clicked_id = st.selectbox("Выберите ID", df_filtered["ID"].tolist(), label_visibility="collapsed")
 
         if clicked_id:
-            order = next(o for o in st.session_state['result'].orders if o.order.request_id == clicked_id)
+            req_data = next((r for r in api_state["requests"] if r["id"] == clicked_id), None)
 
-            if st.button(f"Открыть детали {clicked_id}"):
+            if req_data and st.button(f"Открыть детали {clicked_id}"):
                 @st.dialog(f"Детали заявки {clicked_id}")
                 def show_details():
-                    st.write(f"**ID:** {order.order.request_id}")
-                    st.write(f"**Приоритет:** {order.order.priority}")
-                    st.write(f"**Статус:** {order.status}")
+                    st.write(f"**ID:** {req_data['id']}")
+                    st.write(f"**Приоритет:** {req_data['priority']}")
+
+                    status_rus = {"reserved": "Обеспечена", "pending": "Ожидает", "cancelled": "Отменена"}.get(
+                        req_data['status'], req_data['status'])
+                    st.write(f"**Статус:** {status_rus}")
 
                     st.markdown("**Материалы:**")
-                    df_items = pd.DataFrame([{"Материал": k, "Количество": v} for k, v in order.order.items.items()])
+                    df_items = pd.DataFrame([{"Материал": k, "Количество": v} for k, v in req_data["items"].items()])
                     st.dataframe(df_items, hide_index=True)
 
-                    if order.status == "pending":
+                    if req_data.get("deficits"):
                         st.error("**Дефицит:**")
-                        df_def = pd.DataFrame([{"Материал": k, "Не хватает": v} for k, v in order.deficit.items()])
+                        df_def = pd.DataFrame(
+                            [{"Материал": k, "Не хватает": v} for k, v in req_data["deficits"].items()])
                         st.dataframe(df_def, hide_index=True)
-
 
                 show_details()
 
     with col_right:
-        st.subheader("📦 Свободные остатки")
-        st.dataframe(st.session_state['df_stock'], use_container_width=True, hide_index=True)
-
+        st.subheader("Свободные остатки")
+        st.dataframe(df_stock, use_container_width=True, hide_index=True)
     st.divider()
-    json_to_download = json.dumps({"status": "success"}, indent=2)
-    st.download_button(
-        label="📥 Экспорт в JSON",
-        data=json_to_download,
-        file_name="result.json",
-        mime="application/json",
-        key="btn_download"
-    )
+    st.info("Кнопка экспорта появится после готовности API /api/export.")
