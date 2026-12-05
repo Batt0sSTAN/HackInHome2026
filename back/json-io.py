@@ -1,7 +1,7 @@
 import pathlib, json, re
 from pydantic import BaseModel, field_validator, ValidationError
 from pydantic_core import from_json
-
+from dataclasses import asdict
 class stock(BaseModel):
     stock:dict[str, int]
 
@@ -60,31 +60,43 @@ class request(BaseModel):
         return items
 
 
+
 def importfromfile(file):
-    f = open(file)
     
-    try:
-        data = json.load(f)
-        stock = data['stock']
-        requests = data['requests']
+    with open(file, 'r', encoding='utf-8') as f:
+        try:
+            data = json.load(f)
+            stock_obj = stock(stock=data['stock'])
+            #print(stock_obj.model_dump_json())
+            requests_obj= [request.model_validate(req) for req in data['requests']]
+
+    
+            
+        except json.JSONDecodeError as exc:
+            raise ValueError("invalid JSON")# from exc
+        except OSError as exc:
+            raise ValueError("cannot read file") #from exc
+        except UnicodeDecodeError as exc:
+            raise ValueError("file must be UTF-8") #from exc
+        except ValidationError as exc:
+           raise ValueError("invalid request") #from exc
         
-    except json.JSONDecodeError as exc:
-        raise ValueError("invalid JSON") from exc
-    except OSError as exc:
-        raise ValueError("cannot read file") from exc
-    except UnicodeDecodeError as exc:
-        raise ValueError("file must be UTF-8") from exc
-    except ValidationError as exc:
-       raise ValueError("invalid request") from exc
-    
-    f.close()
-    return [stock, requests]
+    return [stock_obj, requests_obj]
 
 
 def export(stock, requests):
     with open('exportedjson.json', 'w') as f:
-        json.dump({"stock":stock, "requests":requests}, f, indent=2)
+        req_list=[vars(req) for req in requests]
+        req_dict={"requests":req_list}
+        
+        print(type(req_dict))
+        json.dump({"requests":req_list, "free_stock":vars(stock)['stock']}, f, indent=2)
 
+        
+jsons = importfromfile('demo.json')
+
+print(str(jsons[0]))
+export(jsons[0], jsons[1])
 
 
 
