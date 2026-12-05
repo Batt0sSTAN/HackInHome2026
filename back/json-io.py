@@ -25,7 +25,7 @@ class request(BaseModel):
 
     @field_validator('id', mode='before')
     def validate_id(cls, id):
-        if re.match(r"R[0-9]+", id):
+        if re.fullmatch(r"R[0-9]+", id):
             return id
         else:
             raise ValueError('invalid ID.\n\
@@ -41,9 +41,12 @@ class request(BaseModel):
 
     @field_validator('status', mode='before')
     def validate_status(cls, status):
-        if re.match(R"pending|cancelled|reserved|None", status, re.IGNORECASE):
+        if status is None:
+            return None
+        if isinstance(status, str) and status in {"pending", "cancelled", "reserved"}:
             return status
-        raise ValueError('invalid status value.\n')
+        raise ValueError('invalid status value.\n\
+        status must be pending, reserved, cancelled or null')
 
     @field_validator('items', mode='before')
     def validate_items(cls, items):
@@ -63,12 +66,16 @@ def importfromfile(file):
     try:
         data = json.load(f)
         stock = data['stock']
-        requests = data['requests']#[request(req) for req in data['requests']]
+        requests = data['requests']
         
-    except json.JSONDecodeError as e:
-        print("error: ", e)
-    except ValidationError as e:
-        print("error: ", e)
+    except json.JSONDecodeError as exc:
+        raise ValueError("invalid JSON") from exc
+    except OSError as exc:
+        raise ValueError("cannot read file") from exc
+    except UnicodeDecodeError as exc:
+        raise ValueError("file must be UTF-8") from exc
+    except ValidationError as exc:
+       raise ValueError("invalid request") from exc
     
     f.close()
     return [stock, requests]
