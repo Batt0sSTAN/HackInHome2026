@@ -13,6 +13,7 @@ class request(BaseModel):
     items: dict[str, int]
 
 
+
 def importfromfile(file):
         
     f = open(file)
@@ -20,21 +21,13 @@ def importfromfile(file):
 
     stock = data['stock']
     requests = [request(**req) for req in data['requests']]
-    print(stock)
-    for req in requests:
-        print(req)
+    #print(stock)
+    #for req in requests:
+    #    print(req)
     f.close()
-
-
-importfromfile('demo.json')
-
+    return [stock, requests]
 
 
 
-
-"""
-json_string=pathlib.Path('demo.json').read_text()
-json1 = from_json(json_string)
-
-print(json.dumps(json1, indent=2))
-"""
+jsons = importfromfile('demo.json')
+print(jsons[0])
