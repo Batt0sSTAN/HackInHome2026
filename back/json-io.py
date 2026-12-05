@@ -47,7 +47,13 @@ class request(BaseModel):
             return status
         raise ValueError('invalid status value.\n\
         status must be pending, reserved, cancelled or null')
-
+    
+    def validate_status_preexport():
+        if status is None:
+            raise ValueError('status must be pending, \
+        cancelled or reserved in order to save data as json file.')
+        return 0
+    
     @field_validator('items', mode='before')
     def validate_items(cls, items):
         for item in items:
@@ -67,10 +73,8 @@ def importfromfile(file):
         try:
             data = json.load(f)
             stock_obj = stock(stock=data['stock'])
-            #print(stock_obj.model_dump_json())
             requests_obj= [request.model_validate(req) for req in data['requests']]
 
-    
             
         except json.JSONDecodeError as exc:
             raise ValueError("invalid JSON")# from exc
@@ -85,6 +89,10 @@ def importfromfile(file):
 
 
 def export(stock, requests):
+    for req in requests:
+        if not req.status in {"pending", "cancelled", "reserved"}:
+            raise ValueError('status must be pending, cancelled or reserved for the request to be valid for JSON ')
+            
     with open('exportedjson.json', 'w') as f:
         req_list=[vars(req) for req in requests]
         req_dict={"requests":req_list}
@@ -92,11 +100,8 @@ def export(stock, requests):
         print(type(req_dict))
         json.dump({"requests":req_list, "free_stock":vars(stock)['stock']}, f, indent=2)
 
-        
-jsons = importfromfile('demo.json')
 
-print(str(jsons[0]))
-export(jsons[0], jsons[1])
+        
 
 
 
