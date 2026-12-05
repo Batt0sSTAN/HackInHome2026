@@ -63,7 +63,7 @@ def importfromfile(file):
     try:
         data = json.load(f)
         stock = data['stock']
-        requests = data['requests']#[request(req) for req in data['requests']]
+        requests = data['requests']
         
     except json.JSONDecodeError as e:
         print("error: ", e)
