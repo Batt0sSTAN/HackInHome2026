@@ -1,11 +1,11 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
-class test(BaseModel):
-    x: int
-    y: str
+class stock(BaseModel):
+    stock:dict[str, int]
 
-tt = test(x=1,
-          y='bebebe')
-to_json = tt.model_dump_json()
+class request(BaseModel):
+    id: str
+    priority: int
+    status: str= None
+    items: dict[str, int]
 
-print(to_json, type(to_json))
