@@ -1,6 +1,4 @@
 import pathlib, json, re
-#import json
-#import re
 from pydantic import BaseModel, field_validator, ValidationError
 from pydantic_core import from_json
 
@@ -10,7 +8,7 @@ class stock(BaseModel):
     @field_validator('stock', mode='before')
     def validate_stock(cls, stock):
         for item in stock:
-            if not isinstance(items[item], int):
+            if not isinstance(stock[item], int):
                 raise ValueError('invalid item quantity.\n\
                 item quantity must be type integer.\n')
             if not isinstance(item, str):
@@ -47,7 +45,6 @@ class request(BaseModel):
             return status
         raise ValueError('invalid status value.\n')
 
-
     @field_validator('items', mode='before')
     def validate_items(cls, items):
         for item in items:
@@ -58,9 +55,6 @@ class request(BaseModel):
                 raise ValueError('invalid item name.\n\
                 item name must be type string.\n')
         return items
-    
-    
-        
 
 
 def importfromfile(file):
@@ -80,26 +74,9 @@ def importfromfile(file):
     return [stock, requests]
 
 
-
 def export(stock, requests):
     with open('exportedjson.json', 'w') as f:
         json.dump({"stock":stock, "requests":requests}, f, indent=2)
-    
-
-    
-
-
-jsons = importfromfile('demo.json')
-#jsons = importfromfile('burmalda_valid.json')
-try:
-    print(jsons[0], '\n')
-    for i in range(10):
-        print(jsons[1][i], '\n')
-except:
-    print(jsons)
-
-
-export(jsons[0], jsons[1])
 
 
 
