@@ -6,7 +6,6 @@ from backend_adapter import get_health, get_state, cancel_request, to_tables
 
 st.set_page_config(page_title="Резерв материалов", layout="wide")
 
-# --- Твои стили (шапка, кнопки) ---
 st.markdown("""
 <style>
 .header-container {
@@ -28,7 +27,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Рисуем шапку
 st.markdown("""
 <div class="header-container">
     <div class="header-left">
@@ -38,21 +36,17 @@ st.markdown("""
     <div class="sub-title">Диспетчерская панель управления</div>
 </div>
 """, unsafe_allow_html=True)
-st.write("")  # Отступ
+st.write("")
 
-# --- ПРОВЕРКА БЭКЕНДА ---
 health = get_health()
 if health is None:
     st.error("❌ Бэкенд недоступен. Пожалуйста, запустите сервер FastAPI на порту 8000.")
-    st.stop()  # Останавливаем выполнение, если сервера нет
+    st.stop()
 else:
     st.success("✅ Соединение с бэкендом установлено")
 
-# --- БЛОК ЗАГРУЗКИ (Заглушка, пока API-импорт не готов) ---
-# Тимлид сказал: пока api/import не готов, показываем текст
 st.info("Загрузка файла будет доступна после подключения бэкенд-импорта.")
 
-# --- ОСНОВНОЙ ИНТЕРФЕЙС ---
 api_state = get_state()
 
 if api_state is None:
@@ -61,8 +55,6 @@ else:
     df_req, df_stock = to_tables(api_state)
 
     st.divider()
-
-    # Фильтры
     col_f1, col_f2 = st.columns([1, 1])
     with col_f1:
         status_filter = st.selectbox("Фильтр по статусу:", ["Все", "Обеспечена", "Ожидает", "Отменена"])
