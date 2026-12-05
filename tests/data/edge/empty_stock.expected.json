@@ -1,0 +1,11 @@
+{
+  "statuses": {
+    "R1": "waiting"
+  },
+  "deficits": {
+    "R1": {
+      "A": 1
+    }
+  },
+  "free": {}
+}
