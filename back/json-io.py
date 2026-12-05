@@ -1,11 +1,23 @@
-import pathlib
-import json
-import re
+import pathlib, json, re
+#import json
+#import re
 from pydantic import BaseModel, field_validator, ValidationError
 from pydantic_core import from_json
 
 class stock(BaseModel):
     stock:dict[str, int]
+
+    @field_validator('stock', mode='before')
+    def validate_stock(cls, stock):
+        for item in stock:
+            if not isinstance(items[item], int):
+                raise ValueError('invalid item quantity.\n\
+                item quantity must be type integer.\n')
+            if not isinstance(item, str):
+                raise ValueError('invalid item name.\n\
+                item name must be type string.\n')
+        return stock
+
 
 class request(BaseModel):
     id: str
@@ -13,7 +25,6 @@ class request(BaseModel):
     status: str= None
     items: dict[str, int]
 
-     
     @field_validator('id', mode='before')
     def validate_id(cls, id):
         if re.match(r"R[0-9]+", id):
@@ -36,6 +47,7 @@ class request(BaseModel):
             return status
         raise ValueError('invalid status value.\n')
 
+
     @field_validator('items', mode='before')
     def validate_items(cls, items):
         for item in items:
@@ -51,12 +63,8 @@ class request(BaseModel):
         
 
 
-
 def importfromfile(file):
-        
     f = open(file)
-    
-    
     
     try:
         data = json.load(f)
