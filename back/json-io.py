@@ -69,15 +69,24 @@ def importfromfile(file):
     try:
         data = json.load(f)
         stock = data['stock']
-        requests = [request(**req) for req in data['requests']]
+        requests = data['requests']#[request(req) for req in data['requests']]
         
+    except json.JSONDecodeError as e:
+        print("error: ", e)
     except ValidationError as e:
-        return e
+        print("error: ", e)
     
     f.close()
     return [stock, requests]
 
 
+
+def export(stock, requests):
+    with open('exportedjson.json', 'w') as f:
+        json.dump({"stock":stock, "requests":requests}, f, indent=2)
+    
+
+    
 
 
 jsons = importfromfile('demo.json')
@@ -88,6 +97,17 @@ try:
         print(jsons[1][i], '\n')
 except:
     print(jsons)
+
+
+export(jsons[0], jsons[1])
+
+
+
+
+
+
+
+
 
 
 
