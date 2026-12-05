@@ -1,7 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from back.allocation import DistributionResult
+from fastapi import FastAPI, File, HTTPException, Response
 
+from back.allocation import DistributionResult, Request, distribute_materials
+from back.json_io import export, importfromfile
 from back.reservation import (
     InvalidReservationError,
     RequestNotFoundError,
@@ -44,6 +47,43 @@ def get_state():
     if result is None:
         raise HTTPException(status_code=409, detail="No data has been imported")
     return serialize_state(result)
+
+
+@app.post("/api/import")
+def import_file(file: bytes = File(...)):
+    """Загрузить файл, распределить материалы и сохранить новый набор."""
+    with NamedTemporaryFile(suffix=".json", delete=False) as temporary_file:
+        temporary_file.write(file)
+        temporary_path = Path(temporary_file.name)
+
+    try:
+        stock_obj, requests_obj = importfromfile(temporary_path)
+        requests = [
+            Request(row.id, row.priority, dict(row.items))
+            for row in requests_obj
+        ]
+        result = distribute_materials(requests, stock_obj.stock)
+        store.set_state(result)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+    return serialize_state(result)
+
+
+@app.get("/api/export")
+def export_file():
+    """Скачать текущий результат в JSON."""
+    result = store.get_state()
+    if result is None:
+        raise HTTPException(status_code=409, detail="No data has been imported")
+    return Response(
+        content=export(serialize_state(result)),
+        media_type="application/json",
+        headers={"Content-Disposition": 'attachment; filename="result.json"'},
+    )
+
 
 @app.post("/api/requests/{request_id}/cancel")
 def cancel_request(request_id: str):
