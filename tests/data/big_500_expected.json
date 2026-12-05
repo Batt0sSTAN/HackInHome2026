@@ -1,0 +1,1300 @@
+{
+  "statuses": {
+    "R0001": "waiting",
+    "R0002": "waiting",
+    "R0003": "reserved",
+    "R0004": "reserved",
+    "R0005": "reserved",
+    "R0006": "waiting",
+    "R0007": "reserved",
+    "R0008": "reserved",
+    "R0009": "reserved",
+    "R0010": "waiting",
+    "R0011": "reserved",
+    "R0012": "reserved",
+    "R0013": "reserved",
+    "R0014": "reserved",
+    "R0015": "reserved",
+    "R0016": "reserved",
+    "R0017": "reserved",
+    "R0018": "waiting",
+    "R0019": "reserved",
+    "R0020": "reserved",
+    "R0021": "reserved",
+    "R0022": "waiting",
+    "R0023": "waiting",
+    "R0024": "reserved",
+    "R0025": "reserved",
+    "R0026": "reserved",
+    "R0027": "reserved",
+    "R0028": "waiting",
+    "R0029": "reserved",
+    "R0030": "reserved",
+    "R0031": "waiting",
+    "R0032": "reserved",
+    "R0033": "reserved",
+    "R0034": "reserved",
+    "R0035": "reserved",
+    "R0036": "reserved",
+    "R0037": "waiting",
+    "R0038": "reserved",
+    "R0039": "reserved",
+    "R0040": "reserved",
+    "R0041": "waiting",
+    "R0042": "waiting",
+    "R0043": "reserved",
+    "R0044": "reserved",
+    "R0045": "reserved",
+    "R0046": "reserved",
+    "R0047": "waiting",
+    "R0048": "reserved",
+    "R0049": "waiting",
+    "R0050": "reserved",
+    "R0051": "reserved",
+    "R0052": "reserved",
+    "R0053": "waiting",
+    "R0054": "reserved",
+    "R0055": "reserved",
+    "R0056": "waiting",
+    "R0057": "reserved",
+    "R0058": "reserved",
+    "R0059": "reserved",
+    "R0060": "reserved",
+    "R0061": "reserved",
+    "R0062": "waiting",
+    "R0063": "reserved",
+    "R0064": "reserved",
+    "R0065": "waiting",
+    "R0066": "waiting",
+    "R0067": "waiting",
+    "R0068": "reserved",
+    "R0069": "waiting",
+    "R0070": "reserved",
+    "R0071": "waiting",
+    "R0072": "waiting",
+    "R0073": "waiting",
+    "R0074": "reserved",
+    "R0075": "reserved",
+    "R0076": "reserved",
+    "R0077": "reserved",
+    "R0078": "reserved",
+    "R0079": "reserved",
+    "R0080": "reserved",
+    "R0081": "reserved",
+    "R0082": "reserved",
+    "R0083": "reserved",
+    "R0084": "waiting",
+    "R0085": "reserved",
+    "R0086": "waiting",
+    "R0087": "reserved",
+    "R0088": "reserved",
+    "R0089": "reserved",
+    "R0090": "reserved",
+    "R0091": "reserved",
+    "R0092": "reserved",
+    "R0093": "reserved",
+    "R0094": "reserved",
+    "R0095": "reserved",
+    "R0096": "reserved",
+    "R0097": "waiting",
+    "R0098": "reserved",
+    "R0099": "reserved",
+    "R0100": "waiting",
+    "R0101": "reserved",
+    "R0102": "reserved",
+    "R0103": "waiting",
+    "R0104": "waiting",
+    "R0105": "reserved",
+    "R0106": "reserved",
+    "R0107": "reserved",
+    "R0108": "reserved",
+    "R0109": "reserved",
+    "R0110": "reserved",
+    "R0111": "waiting",
+    "R0112": "reserved",
+    "R0113": "reserved",
+    "R0114": "reserved",
+    "R0115": "reserved",
+    "R0116": "reserved",
+    "R0117": "reserved",
+    "R0118": "reserved",
+    "R0119": "reserved",
+    "R0120": "reserved",
+    "R0121": "reserved",
+    "R0122": "reserved",
+    "R0123": "reserved",
+    "R0124": "reserved",
+    "R0125": "reserved",
+    "R0126": "reserved",
+    "R0127": "reserved",
+    "R0128": "reserved",
+    "R0129": "waiting",
+    "R0130": "waiting",
+    "R0131": "reserved",
+    "R0132": "reserved",
+    "R0133": "waiting",
+    "R0134": "reserved",
+    "R0135": "reserved",
+    "R0136": "reserved",
+    "R0137": "reserved",
+    "R0138": "reserved",
+    "R0139": "reserved",
+    "R0140": "reserved",
+    "R0141": "waiting",
+    "R0142": "waiting",
+    "R0143": "waiting",
+    "R0144": "waiting",
+    "R0145": "reserved",
+    "R0146": "waiting",
+    "R0147": "reserved",
+    "R0148": "reserved",
+    "R0149": "reserved",
+    "R0150": "reserved",
+    "R0151": "waiting",
+    "R0152": "reserved",
+    "R0153": "reserved",
+    "R0154": "waiting",
+    "R0155": "reserved",
+    "R0156": "reserved",
+    "R0157": "waiting",
+    "R0158": "reserved",
+    "R0159": "waiting",
+    "R0160": "waiting",
+    "R0161": "reserved",
+    "R0162": "reserved",
+    "R0163": "reserved",
+    "R0164": "reserved",
+    "R0165": "waiting",
+    "R0166": "reserved",
+    "R0167": "reserved",
+    "R0168": "waiting",
+    "R0169": "waiting",
+    "R0170": "waiting",
+    "R0171": "reserved",
+    "R0172": "waiting",
+    "R0173": "reserved",
+    "R0174": "reserved",
+    "R0175": "reserved",
+    "R0176": "reserved",
+    "R0177": "waiting",
+    "R0178": "reserved",
+    "R0179": "reserved",
+    "R0180": "reserved",
+    "R0181": "reserved",
+    "R0182": "reserved",
+    "R0183": "reserved",
+    "R0184": "reserved",
+    "R0185": "reserved",
+    "R0186": "reserved",
+    "R0187": "waiting",
+    "R0188": "reserved",
+    "R0189": "waiting",
+    "R0190": "reserved",
+    "R0191": "waiting",
+    "R0192": "waiting",
+    "R0193": "reserved",
+    "R0194": "reserved",
+    "R0195": "waiting",
+    "R0196": "waiting",
+    "R0197": "reserved",
+    "R0198": "reserved",
+    "R0199": "reserved",
+    "R0200": "waiting",
+    "R0201": "waiting",
+    "R0202": "reserved",
+    "R0203": "reserved",
+    "R0204": "reserved",
+    "R0205": "waiting",
+    "R0206": "waiting",
+    "R0207": "reserved",
+    "R0208": "reserved",
+    "R0209": "reserved",
+    "R0210": "reserved",
+    "R0211": "reserved",
+    "R0212": "reserved",
+    "R0213": "reserved",
+    "R0214": "reserved",
+    "R0215": "reserved",
+    "R0216": "waiting",
+    "R0217": "waiting",
+    "R0218": "reserved",
+    "R0219": "reserved",
+    "R0220": "reserved",
+    "R0221": "reserved",
+    "R0222": "reserved",
+    "R0223": "reserved",
+    "R0224": "waiting",
+    "R0225": "waiting",
+    "R0226": "waiting",
+    "R0227": "reserved",
+    "R0228": "waiting",
+    "R0229": "waiting",
+    "R0230": "reserved",
+    "R0231": "waiting",
+    "R0232": "waiting",
+    "R0233": "reserved",
+    "R0234": "reserved",
+    "R0235": "reserved",
+    "R0236": "reserved",
+    "R0237": "reserved",
+    "R0238": "reserved",
+    "R0239": "reserved",
+    "R0240": "reserved",
+    "R0241": "waiting",
+    "R0242": "reserved",
+    "R0243": "waiting",
+    "R0244": "reserved",
+    "R0245": "reserved",
+    "R0246": "reserved",
+    "R0247": "reserved",
+    "R0248": "reserved",
+    "R0249": "waiting",
+    "R0250": "waiting",
+    "R0251": "reserved",
+    "R0252": "reserved",
+    "R0253": "waiting",
+    "R0254": "waiting",
+    "R0255": "waiting",
+    "R0256": "reserved",
+    "R0257": "reserved",
+    "R0258": "waiting",
+    "R0259": "reserved",
+    "R0260": "reserved",
+    "R0261": "reserved",
+    "R0262": "reserved",
+    "R0263": "reserved",
+    "R0264": "reserved",
+    "R0265": "reserved",
+    "R0266": "waiting",
+    "R0267": "reserved",
+    "R0268": "reserved",
+    "R0269": "waiting",
+    "R0270": "reserved",
+    "R0271": "waiting",
+    "R0272": "reserved",
+    "R0273": "reserved",
+    "R0274": "waiting",
+    "R0275": "reserved",
+    "R0276": "reserved",
+    "R0277": "reserved",
+    "R0278": "waiting",
+    "R0279": "reserved",
+    "R0280": "waiting",
+    "R0281": "waiting",
+    "R0282": "reserved",
+    "R0283": "reserved",
+    "R0284": "waiting",
+    "R0285": "reserved",
+    "R0286": "waiting",
+    "R0287": "reserved",
+    "R0288": "waiting",
+    "R0289": "reserved",
+    "R0290": "reserved",
+    "R0291": "reserved",
+    "R0292": "waiting",
+    "R0293": "waiting",
+    "R0294": "reserved",
+    "R0295": "waiting",
+    "R0296": "reserved",
+    "R0297": "reserved",
+    "R0298": "waiting",
+    "R0299": "waiting",
+    "R0300": "reserved",
+    "R0301": "waiting",
+    "R0302": "reserved",
+    "R0303": "waiting",
+    "R0304": "reserved",
+    "R0305": "waiting",
+    "R0306": "waiting",
+    "R0307": "waiting",
+    "R0308": "waiting",
+    "R0309": "reserved",
+    "R0310": "waiting",
+    "R0311": "reserved",
+    "R0312": "waiting",
+    "R0313": "waiting",
+    "R0314": "reserved",
+    "R0315": "reserved",
+    "R0316": "reserved",
+    "R0317": "reserved",
+    "R0318": "reserved",
+    "R0319": "reserved",
+    "R0320": "reserved",
+    "R0321": "reserved",
+    "R0322": "reserved",
+    "R0323": "waiting",
+    "R0324": "waiting",
+    "R0325": "waiting",
+    "R0326": "reserved",
+    "R0327": "waiting",
+    "R0328": "reserved",
+    "R0329": "reserved",
+    "R0330": "reserved",
+    "R0331": "reserved",
+    "R0332": "reserved",
+    "R0333": "reserved",
+    "R0334": "reserved",
+    "R0335": "reserved",
+    "R0336": "reserved",
+    "R0337": "reserved",
+    "R0338": "waiting",
+    "R0339": "reserved",
+    "R0340": "waiting",
+    "R0341": "reserved",
+    "R0342": "reserved",
+    "R0343": "reserved",
+    "R0344": "waiting",
+    "R0345": "waiting",
+    "R0346": "reserved",
+    "R0347": "waiting",
+    "R0348": "reserved",
+    "R0349": "reserved",
+    "R0350": "waiting",
+    "R0351": "reserved",
+    "R0352": "waiting",
+    "R0353": "waiting",
+    "R0354": "reserved",
+    "R0355": "reserved",
+    "R0356": "waiting",
+    "R0357": "reserved",
+    "R0358": "waiting",
+    "R0359": "reserved",
+    "R0360": "waiting",
+    "R0361": "reserved",
+    "R0362": "waiting",
+    "R0363": "waiting",
+    "R0364": "waiting",
+    "R0365": "reserved",
+    "R0366": "reserved",
+    "R0367": "reserved",
+    "R0368": "reserved",
+    "R0369": "reserved",
+    "R0370": "reserved",
+    "R0371": "reserved",
+    "R0372": "reserved",
+    "R0373": "reserved",
+    "R0374": "reserved",
+    "R0375": "reserved",
+    "R0376": "reserved",
+    "R0377": "reserved",
+    "R0378": "reserved",
+    "R0379": "waiting",
+    "R0380": "reserved",
+    "R0381": "reserved",
+    "R0382": "reserved",
+    "R0383": "waiting",
+    "R0384": "reserved",
+    "R0385": "waiting",
+    "R0386": "reserved",
+    "R0387": "reserved",
+    "R0388": "reserved",
+    "R0389": "reserved",
+    "R0390": "waiting",
+    "R0391": "waiting",
+    "R0392": "waiting",
+    "R0393": "reserved",
+    "R0394": "reserved",
+    "R0395": "waiting",
+    "R0396": "waiting",
+    "R0397": "reserved",
+    "R0398": "reserved",
+    "R0399": "reserved",
+    "R0400": "waiting",
+    "R0401": "reserved",
+    "R0402": "reserved",
+    "R0403": "reserved",
+    "R0404": "reserved",
+    "R0405": "reserved",
+    "R0406": "reserved",
+    "R0407": "reserved",
+    "R0408": "waiting",
+    "R0409": "reserved",
+    "R0410": "reserved",
+    "R0411": "waiting",
+    "R0412": "reserved",
+    "R0413": "reserved",
+    "R0414": "waiting",
+    "R0415": "waiting",
+    "R0416": "reserved",
+    "R0417": "waiting",
+    "R0418": "reserved",
+    "R0419": "waiting",
+    "R0420": "reserved",
+    "R0421": "waiting",
+    "R0422": "waiting",
+    "R0423": "reserved",
+    "R0424": "reserved",
+    "R0425": "reserved",
+    "R0426": "waiting",
+    "R0427": "reserved",
+    "R0428": "waiting",
+    "R0429": "waiting",
+    "R0430": "waiting",
+    "R0431": "reserved",
+    "R0432": "waiting",
+    "R0433": "reserved",
+    "R0434": "waiting",
+    "R0435": "waiting",
+    "R0436": "reserved",
+    "R0437": "reserved",
+    "R0438": "reserved",
+    "R0439": "reserved",
+    "R0440": "reserved",
+    "R0441": "waiting",
+    "R0442": "reserved",
+    "R0443": "reserved",
+    "R0444": "reserved",
+    "R0445": "reserved",
+    "R0446": "reserved",
+    "R0447": "reserved",
+    "R0448": "waiting",
+    "R0449": "waiting",
+    "R0450": "waiting",
+    "R0451": "reserved",
+    "R0452": "waiting",
+    "R0453": "waiting",
+    "R0454": "waiting",
+    "R0455": "reserved",
+    "R0456": "reserved",
+    "R0457": "reserved",
+    "R0458": "reserved",
+    "R0459": "waiting",
+    "R0460": "reserved",
+    "R0461": "waiting",
+    "R0462": "reserved",
+    "R0463": "waiting",
+    "R0464": "reserved",
+    "R0465": "reserved",
+    "R0466": "waiting",
+    "R0467": "waiting",
+    "R0468": "waiting",
+    "R0469": "waiting",
+    "R0470": "waiting",
+    "R0471": "reserved",
+    "R0472": "waiting",
+    "R0473": "reserved",
+    "R0474": "reserved",
+    "R0475": "waiting",
+    "R0476": "waiting",
+    "R0477": "waiting",
+    "R0478": "waiting",
+    "R0479": "reserved",
+    "R0480": "waiting",
+    "R0481": "reserved",
+    "R0482": "reserved",
+    "R0483": "reserved",
+    "R0484": "waiting",
+    "R0485": "waiting",
+    "R0486": "reserved",
+    "R0487": "waiting",
+    "R0488": "reserved",
+    "R0489": "reserved",
+    "R0490": "reserved",
+    "R0491": "reserved",
+    "R0492": "reserved",
+    "R0493": "waiting",
+    "R0494": "waiting",
+    "R0495": "waiting",
+    "R0496": "waiting",
+    "R0497": "reserved",
+    "R0498": "reserved",
+    "R0499": "waiting",
+    "R0500": "waiting"
+  },
+  "deficits": {
+    "R0001": {
+      "M052": 3
+    },
+    "R0002": {
+      "M005": 5,
+      "M013": 7,
+      "M028": 4
+    },
+    "R0006": {
+      "M057": 4,
+      "M036": 1,
+      "M042": 3,
+      "M092": 10
+    },
+    "R0010": {
+      "M056": 1,
+      "M078": 4
+    },
+    "R0018": {
+      "M093": 9
+    },
+    "R0022": {
+      "M065": 10
+    },
+    "R0023": {
+      "M052": 3,
+      "M036": 7
+    },
+    "R0028": {
+      "M086": 2
+    },
+    "R0031": {
+      "M016": 4,
+      "M001": 4,
+      "M036": 1,
+      "M013": 7
+    },
+    "R0037": {
+      "M028": 1,
+      "M058": 9
+    },
+    "R0041": {
+      "M027": 9,
+      "M072": 7
+    },
+    "R0042": {
+      "M093": 4
+    },
+    "R0047": {
+      "M093": 8
+    },
+    "R0049": {
+      "M005": 1,
+      "M071": 8,
+      "M027": 7,
+      "M056": 6
+    },
+    "R0053": {
+      "M005": 9
+    },
+    "R0056": {
+      "M016": 7,
+      "M092": 9
+    },
+    "R0062": {
+      "M078": 2
+    },
+    "R0065": {
+      "M087": 7,
+      "M100": 5,
+      "M036": 6,
+      "M058": 9,
+      "M016": 6
+    },
+    "R0066": {
+      "M001": 2
+    },
+    "R0067": {
+      "M052": 1,
+      "M065": 7,
+      "M004": 8
+    },
+    "R0069": {
+      "M005": 7,
+      "M065": 7,
+      "M059": 10
+    },
+    "R0071": {
+      "M001": 4,
+      "M095": 5
+    },
+    "R0072": {
+      "M057": 1,
+      "M093": 5
+    },
+    "R0073": {
+      "M072": 9,
+      "M042": 2
+    },
+    "R0084": {
+      "M057": 6
+    },
+    "R0086": {
+      "M059": 7,
+      "M056": 4
+    },
+    "R0097": {
+      "M092": 6,
+      "M065": 8
+    },
+    "R0100": {
+      "M072": 10,
+      "M063": 4,
+      "M078": 6,
+      "M013": 3,
+      "M052": 7,
+      "M057": 1
+    },
+    "R0103": {
+      "M071": 2,
+      "M005": 4
+    },
+    "R0104": {
+      "M013": 7
+    },
+    "R0111": {
+      "M005": 2
+    },
+    "R0129": {
+      "M016": 3,
+      "M086": 9,
+      "M072": 10
+    },
+    "R0130": {
+      "M018": 5,
+      "M005": 9
+    },
+    "R0133": {
+      "M028": 4,
+      "M065": 3,
+      "M004": 7
+    },
+    "R0141": {
+      "M052": 6,
+      "M039": 6,
+      "M001": 3
+    },
+    "R0142": {
+      "M059": 8,
+      "M087": 10,
+      "M028": 3,
+      "M052": 8
+    },
+    "R0143": {
+      "M092": 5,
+      "M095": 5
+    },
+    "R0144": {
+      "M001": 5
+    },
+    "R0146": {
+      "M065": 7,
+      "M052": 1,
+      "M001": 1
+    },
+    "R0151": {
+      "M036": 3,
+      "M057": 4,
+      "M056": 4,
+      "M093": 2
+    },
+    "R0154": {
+      "M016": 2,
+      "M071": 5
+    },
+    "R0157": {
+      "M004": 6
+    },
+    "R0159": {
+      "M063": 3,
+      "M100": 4,
+      "M013": 2
+    },
+    "R0160": {
+      "M033": 3,
+      "M081": 6,
+      "M005": 7
+    },
+    "R0165": {
+      "M061": 5,
+      "M028": 3
+    },
+    "R0168": {
+      "M057": 7
+    },
+    "R0169": {
+      "M013": 4,
+      "M071": 8
+    },
+    "R0170": {
+      "M081": 1,
+      "M087": 3
+    },
+    "R0172": {
+      "M013": 7
+    },
+    "R0177": {
+      "M093": 4,
+      "M042": 10,
+      "M092": 10,
+      "M013": 4
+    },
+    "R0187": {
+      "M058": 8,
+      "M001": 6
+    },
+    "R0189": {
+      "M095": 1,
+      "M058": 7,
+      "M052": 1,
+      "M077": 1
+    },
+    "R0191": {
+      "M039": 3
+    },
+    "R0192": {
+      "M058": 1
+    },
+    "R0195": {
+      "M052": 7,
+      "M005": 3,
+      "M027": 7
+    },
+    "R0196": {
+      "M013": 9,
+      "M061": 7,
+      "M093": 5,
+      "M058": 6
+    },
+    "R0200": {
+      "M059": 4,
+      "M081": 3,
+      "M016": 5,
+      "M063": 4,
+      "M027": 8,
+      "M057": 8,
+      "M058": 10,
+      "M095": 7,
+      "M033": 2
+    },
+    "R0201": {
+      "M059": 7
+    },
+    "R0205": {
+      "M087": 7
+    },
+    "R0206": {
+      "M081": 6
+    },
+    "R0216": {
+      "M081": 7,
+      "M052": 7,
+      "M016": 1
+    },
+    "R0217": {
+      "M058": 9,
+      "M036": 7,
+      "M059": 9
+    },
+    "R0224": {
+      "M059": 8,
+      "M052": 7
+    },
+    "R0225": {
+      "M059": 4
+    },
+    "R0226": {
+      "M061": 7,
+      "M072": 1,
+      "M052": 8
+    },
+    "R0228": {
+      "M018": 4,
+      "M042": 9
+    },
+    "R0229": {
+      "M013": 9,
+      "M036": 1,
+      "M005": 5
+    },
+    "R0231": {
+      "M086": 5,
+      "M093": 1,
+      "M065": 8,
+      "M081": 8
+    },
+    "R0232": {
+      "M052": 9,
+      "M042": 7,
+      "M059": 9
+    },
+    "R0241": {
+      "M059": 6,
+      "M061": 5,
+      "M036": 2
+    },
+    "R0243": {
+      "M078": 6
+    },
+    "R0249": {
+      "M004": 5,
+      "M059": 10
+    },
+    "R0250": {
+      "M001": 8,
+      "M016": 2,
+      "M077": 7,
+      "M081": 2,
+      "M028": 4,
+      "M013": 9,
+      "M036": 3
+    },
+    "R0253": {
+      "M063": 5,
+      "M061": 2
+    },
+    "R0254": {
+      "M052": 6
+    },
+    "R0255": {
+      "M086": 8
+    },
+    "R0258": {
+      "M059": 8,
+      "M028": 3
+    },
+    "R0266": {
+      "M081": 7
+    },
+    "R0269": {
+      "M086": 2,
+      "M052": 6,
+      "M005": 9,
+      "M004": 8
+    },
+    "R0271": {
+      "M033": 5
+    },
+    "R0274": {
+      "M100": 6
+    },
+    "R0278": {
+      "M061": 3,
+      "M042": 3
+    },
+    "R0280": {
+      "M056": 6,
+      "M036": 2
+    },
+    "R0281": {
+      "M039": 2
+    },
+    "R0284": {
+      "M042": 10
+    },
+    "R0286": {
+      "M077": 7,
+      "M071": 6
+    },
+    "R0288": {
+      "M005": 6
+    },
+    "R0292": {
+      "M081": 4,
+      "M086": 6
+    },
+    "R0293": {
+      "M027": 5,
+      "M052": 5
+    },
+    "R0295": {
+      "M036": 4,
+      "M028": 1,
+      "M078": 6
+    },
+    "R0298": {
+      "M042": 6
+    },
+    "R0299": {
+      "M081": 7
+    },
+    "R0301": {
+      "M071": 5,
+      "M061": 1
+    },
+    "R0303": {
+      "M071": 7,
+      "M078": 5
+    },
+    "R0305": {
+      "M059": 6
+    },
+    "R0306": {
+      "M065": 10
+    },
+    "R0307": {
+      "M087": 6
+    },
+    "R0308": {
+      "M033": 5,
+      "M001": 3
+    },
+    "R0310": {
+      "M039": 4,
+      "M078": 4
+    },
+    "R0312": {
+      "M005": 2
+    },
+    "R0313": {
+      "M033": 1,
+      "M028": 1,
+      "M042": 7,
+      "M052": 5
+    },
+    "R0323": {
+      "M092": 5
+    },
+    "R0324": {
+      "M092": 9
+    },
+    "R0325": {
+      "M001": 3,
+      "M028": 6,
+      "M065": 6,
+      "M059": 5
+    },
+    "R0327": {
+      "M016": 5
+    },
+    "R0338": {
+      "M081": 10
+    },
+    "R0340": {
+      "M095": 3
+    },
+    "R0344": {
+      "M042": 7
+    },
+    "R0345": {
+      "M001": 6
+    },
+    "R0347": {
+      "M095": 1,
+      "M004": 1,
+      "M056": 6
+    },
+    "R0350": {
+      "M036": 10,
+      "M013": 4,
+      "M072": 8,
+      "M028": 5
+    },
+    "R0352": {
+      "M078": 5
+    },
+    "R0353": {
+      "M042": 5,
+      "M059": 3
+    },
+    "R0356": {
+      "M093": 10
+    },
+    "R0358": {
+      "M061": 6,
+      "M013": 1
+    },
+    "R0360": {
+      "M005": 1
+    },
+    "R0362": {
+      "M086": 3,
+      "M072": 4,
+      "M013": 3
+    },
+    "R0363": {
+      "M005": 6,
+      "M061": 1
+    },
+    "R0364": {
+      "M057": 8
+    },
+    "R0379": {
+      "M052": 7,
+      "M042": 10,
+      "M018": 1
+    },
+    "R0383": {
+      "M093": 7,
+      "M095": 4
+    },
+    "R0385": {
+      "M005": 8
+    },
+    "R0390": {
+      "M081": 3,
+      "M004": 4
+    },
+    "R0391": {
+      "M059": 4
+    },
+    "R0392": {
+      "M005": 2,
+      "M028": 9
+    },
+    "R0395": {
+      "M042": 1
+    },
+    "R0396": {
+      "M093": 6,
+      "M071": 5
+    },
+    "R0400": {
+      "M061": 4,
+      "M071": 9,
+      "M027": 4,
+      "M077": 7,
+      "M081": 7
+    },
+    "R0408": {
+      "M027": 3,
+      "M093": 9,
+      "M005": 6
+    },
+    "R0411": {
+      "M061": 3,
+      "M095": 7,
+      "M077": 6
+    },
+    "R0414": {
+      "M081": 9,
+      "M093": 9,
+      "M001": 1
+    },
+    "R0415": {
+      "M093": 1,
+      "M052": 2,
+      "M005": 8
+    },
+    "R0417": {
+      "M057": 6
+    },
+    "R0419": {
+      "M100": 7
+    },
+    "R0421": {
+      "M018": 4,
+      "M061": 3
+    },
+    "R0422": {
+      "M033": 5,
+      "M061": 3
+    },
+    "R0426": {
+      "M093": 8,
+      "M092": 6
+    },
+    "R0428": {
+      "M042": 6
+    },
+    "R0429": {
+      "M065": 3,
+      "M005": 10
+    },
+    "R0430": {
+      "M033": 5,
+      "M001": 6
+    },
+    "R0432": {
+      "M018": 9,
+      "M086": 8,
+      "M092": 4
+    },
+    "R0434": {
+      "M081": 9
+    },
+    "R0435": {
+      "M052": 9,
+      "M028": 7
+    },
+    "R0441": {
+      "M039": 4
+    },
+    "R0448": {
+      "M042": 3
+    },
+    "R0449": {
+      "M078": 2,
+      "M052": 8
+    },
+    "R0450": {
+      "M058": 2,
+      "M086": 7
+    },
+    "R0452": {
+      "M027": 8,
+      "M028": 1
+    },
+    "R0453": {
+      "M078": 4,
+      "M013": 9
+    },
+    "R0454": {
+      "M057": 5,
+      "M042": 8
+    },
+    "R0459": {
+      "M018": 5,
+      "M061": 4
+    },
+    "R0461": {
+      "M004": 7,
+      "M013": 5
+    },
+    "R0463": {
+      "M005": 8
+    },
+    "R0466": {
+      "M018": 8
+    },
+    "R0467": {
+      "M039": 3,
+      "M001": 2
+    },
+    "R0468": {
+      "M042": 4,
+      "M087": 10
+    },
+    "R0469": {
+      "M086": 3
+    },
+    "R0470": {
+      "M057": 6,
+      "M087": 7,
+      "M077": 7
+    },
+    "R0472": {
+      "M028": 6,
+      "M061": 2
+    },
+    "R0475": {
+      "M072": 1,
+      "M036": 9,
+      "M087": 7
+    },
+    "R0476": {
+      "M004": 8
+    },
+    "R0477": {
+      "M057": 5,
+      "M059": 7,
+      "M042": 6
+    },
+    "R0478": {
+      "M036": 4,
+      "M042": 7,
+      "M081": 2
+    },
+    "R0480": {
+      "M058": 5,
+      "M086": 6
+    },
+    "R0484": {
+      "M004": 4
+    },
+    "R0485": {
+      "M005": 1,
+      "M100": 5,
+      "M065": 1
+    },
+    "R0487": {
+      "M028": 3
+    },
+    "R0493": {
+      "M100": 3,
+      "M072": 8
+    },
+    "R0494": {
+      "M058": 4
+    },
+    "R0495": {
+      "M036": 1
+    },
+    "R0496": {
+      "M056": 5,
+      "M065": 3
+    },
+    "R0499": {
+      "M028": 2
+    },
+    "R0500": {
+      "M001": 1,
+      "M056": 5,
+      "M005": 5,
+      "M058": 9
+    }
+  },
+  "free": {
+    "M002": 35,
+    "M003": 95,
+    "M004": 2,
+    "M006": 39,
+    "M007": 78,
+    "M008": 74,
+    "M009": 48,
+    "M010": 23,
+    "M011": 74,
+    "M012": 84,
+    "M014": 92,
+    "M015": 17,
+    "M016": 3,
+    "M017": 53,
+    "M018": 1,
+    "M019": 28,
+    "M020": 72,
+    "M021": 68,
+    "M022": 100,
+    "M023": 40,
+    "M024": 40,
+    "M025": 31,
+    "M026": 11,
+    "M027": 1,
+    "M028": 1,
+    "M029": 47,
+    "M030": 41,
+    "M031": 88,
+    "M032": 113,
+    "M033": 1,
+    "M034": 89,
+    "M035": 37,
+    "M037": 96,
+    "M038": 95,
+    "M039": 4,
+    "M040": 126,
+    "M041": 148,
+    "M043": 51,
+    "M044": 32,
+    "M045": 79,
+    "M046": 131,
+    "M047": 94,
+    "M048": 54,
+    "M049": 80,
+    "M050": 66,
+    "M051": 13,
+    "M052": 1,
+    "M053": 73,
+    "M054": 84,
+    "M055": 22,
+    "M056": 4,
+    "M057": 2,
+    "M060": 98,
+    "M061": 2,
+    "M062": 101,
+    "M063": 2,
+    "M064": 14,
+    "M066": 58,
+    "M067": 117,
+    "M068": 142,
+    "M069": 49,
+    "M070": 84,
+    "M073": 76,
+    "M074": 39,
+    "M075": 120,
+    "M076": 36,
+    "M077": 3,
+    "M078": 4,
+    "M079": 116,
+    "M080": 44,
+    "M082": 21,
+    "M083": 95,
+    "M084": 27,
+    "M085": 108,
+    "M086": 1,
+    "M088": 18,
+    "M089": 36,
+    "M090": 51,
+    "M091": 47,
+    "M094": 117,
+    "M095": 3,
+    "M096": 33,
+    "M097": 144,
+    "M098": 85,
+    "M099": 122,
+    "M100": 1
+  }
+}

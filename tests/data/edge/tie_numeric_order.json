@@ -1,0 +1,28 @@
+{
+  "stock": {
+    "A": 1
+  },
+  "requests": [
+    {
+      "id": "R10",
+      "priority": 2,
+      "items": {
+        "A": 1
+      }
+    },
+    {
+      "id": "R9",
+      "priority": 2,
+      "items": {
+        "A": 1
+      }
+    },
+    {
+      "id": "R100",
+      "priority": 2,
+      "items": {
+        "A": 1
+      }
+    }
+  ]
+}

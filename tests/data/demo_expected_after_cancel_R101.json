@@ -1,0 +1,12 @@
+{
+  "statuses": {
+    "R101": "cancelled",
+    "R102": "reserved",
+    "R103": "reserved",
+    "R104": "reserved"
+  },
+  "deficits": {},
+  "free": {
+    "ONT": 1
+  }
+}
