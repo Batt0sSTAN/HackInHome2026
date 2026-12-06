@@ -1,0 +1,19 @@
+{
+  "statuses": {
+    "R101": "reserved",
+    "R102": "waiting",
+    "R103": "reserved",
+    "R104": "reserved"
+  },
+  "deficits": {
+    "R102": {
+      "CORD": 2,
+      "ONT": 2
+    }
+  },
+  "free": {
+    "ADAPTER": 1,
+    "CORD": 2,
+    "ONT": 2
+  }
+}

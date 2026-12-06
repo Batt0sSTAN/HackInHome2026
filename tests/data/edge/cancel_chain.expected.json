@@ -1,0 +1,9 @@
+{
+  "statuses": {
+    "R1": "cancelled",
+    "R2": "cancelled",
+    "R3": "reserved"
+  },
+  "deficits": {},
+  "free": {}
+}
