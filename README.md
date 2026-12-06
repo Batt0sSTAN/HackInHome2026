@@ -68,9 +68,8 @@ docs/
   doc.md             описание API и формата обмена
 ```
 
-## Установка и запуск
-
-Требуется Python 3.10 или новее (проверено на Python 3.13, Windows 11).
+Требуется Python 3.14 (64-bit). Проверено на Windows.
+Перед установкой проверьте версию: `py -3.14 --version`.
 
 ### Windows (PowerShell)
 
@@ -78,9 +77,9 @@ docs/
 git clone --branch develop https://github.com/Batt0sSTAN/HackInHome2026
 cd HackInHome2026
 
-py -3 -m venv .venv
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe --version
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
 
 Запуск выполняется в **двух отдельных терминалах** из корня проекта.
 
