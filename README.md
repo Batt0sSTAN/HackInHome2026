@@ -98,24 +98,6 @@ py -3.14 -m venv .venv
 
 Открыть в браузере: **http://127.0.0.1:8501**
 
-### macOS / Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-# терминал 1
-python -m uvicorn back.main:app --host 127.0.0.1 --port 8000
-# терминал 2
-```bash
-python -m streamlit run front/app.py --server.port 8501
-```
-
-Если порт занят, укажите другой (`--port 8001`) и измените `API_URL` в
-`front/backend_adapter.py`. Страница проверяет соединение с API и показывает
-предупреждение, если сервер не запущен.
-
 ## Открытый сценарий проверки (demo.json)
 
 Сценарий воспроизводит демонстрацию из задания организаторов. Перед началом
